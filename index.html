@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Macau Calendar – Holidays & Activities</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#020617" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Macau Calendar" />
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="icon" href="icons/icon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="app-header">
+        <div class="brand">
+          <span class="brand-title">Macau Calendar</span>
+          <span class="brand-subtitle">Holidays & Activities</span>
+        </div>
+        <div class="header-controls">
+          <button id="todayBtn" class="btn ghost">Today</button>
+          <div class="month-switcher">
+            <button id="prevMonth" class="btn icon" aria-label="Previous month">
+              ‹
+            </button>
+            <div class="current-month">
+              <span id="monthLabel"></span>
+              <span id="yearLabel" class="year-label"></span>
+            </div>
+            <button id="nextMonth" class="btn icon" aria-label="Next month">
+              ›
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <main class="app-main">
+        <section class="calendar-panel">
+          <div class="calendar-legend">
+            <span class="legend-item">
+              <span class="dot holiday"></span> Macau public holiday
+            </span>
+            <span class="legend-item">
+              <span class="dot activity"></span> Your activity
+            </span>
+            <span class="legend-item">
+              <span class="dot today"></span> Today
+            </span>
+          </div>
+          <div class="calendar-grid">
+            <div class="calendar-weekdays">
+              <span>Sun</span>
+              <span>Mon</span>
+              <span>Tue</span>
+              <span>Wed</span>
+              <span>Thu</span>
+              <span>Fri</span>
+              <span>Sat</span>
+            </div>
+            <div id="calendarDays" class="calendar-days"></div>
+          </div>
+        </section>
+
+        <aside class="details-panel">
+          <div class="details-header">
+            <div>
+              <div class="details-date-label" id="selectedDateLabel">
+                Select a day
+              </div>
+              <div class="details-sub-label" id="selectedDateInfo"></div>
+            </div>
+          </div>
+
+          <div class="details-section">
+            <h2>Holiday info</h2>
+            <p id="holidayInfo" class="muted">
+              No Macau public holiday on this date.
+            </p>
+          </div>
+
+          <div class="details-section">
+            <h2>Your activities</h2>
+            <ul id="activityList" class="activity-list empty">
+              <li class="empty-placeholder">No activities yet for this day.</li>
+            </ul>
+          </div>
+
+          <div class="details-section">
+            <h2>Add / edit activity</h2>
+            <form id="activityForm" class="activity-form">
+              <label class="field">
+                <span>Title</span>
+                <input
+                  type="text"
+                  id="activityTitle"
+                  placeholder="e.g. Family dinner"
+                  required
+                />
+              </label>
+              <label class="field">
+                <span>Time (optional)</span>
+                <input type="time" id="activityTime" />
+              </label>
+              <label class="field">
+                <span>Notes (optional)</span>
+                <textarea
+                  id="activityNotes"
+                  rows="3"
+                  placeholder="Add more details..."
+                ></textarea>
+              </label>
+              <div class="form-actions">
+                <button type="submit" class="btn primary">
+                  Save activity
+                </button>
+                <button
+                  type="button"
+                  id="clearDayBtn"
+                  class="btn ghost danger"
+                >
+                  Clear all for this day
+                </button>
+              </div>
+            </form>
+          </div>
+        </aside>
+      </main>
+
+      <footer class="app-footer">
+        <span>Macau public holidays: official 2026 list (gov.mo). Other years may be approximate.</span>
+      </footer>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
+
